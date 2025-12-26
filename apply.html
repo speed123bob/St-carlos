@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply to Serve — ST CARLO ACUTIS CATHOLIC CHURCH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family: "Georgia", serif; background:#8A0303; color:#D4AF37; }
+    .container { max-width:900px; margin:2rem auto; padding:1rem; }
+    header { text-align:center; padding:2rem 1rem 1rem; }
+    h1 { margin:0; font-size:1.8rem; }
+    form { background: rgba(255,255,255,0.02); padding:1rem; border-radius:6px; }
+    label { display:block; margin-top:0.75rem; font-weight:bold; color:#FFD970; }
+    input, select, textarea { width:100%; padding:0.5rem; border-radius:4px; border:1px solid rgba(212,175,55,0.15); background:#fff6e6; color:#222; }
+    textarea { min-height:120px; }
+    .row { display:flex; gap:1rem; }
+    .col { flex:1; }
+    .small { width:140px; }
+    .btn { display:inline-block; background:#D4AF37; color:#660000; padding:0.5rem 1rem; text-decoration:none; border-radius:4px; font-weight:bold; margin-top:0.75rem; }
+    .note { font-size:0.9rem; color:#F8E9B0; margin-top:0.5rem; }
+    footer { text-align:center; padding:2rem 1rem; font-size:0.9rem; background:#660000; color:#FFD970; margin-top:2rem; }
+  </style>
+</head>
+<body>
+
+  <nav style="text-align:center;padding:1rem;background:#660000;border-bottom:2px solid #D4AF37;">
+    <a href="catholic.html" style="color:#D4AF37;margin:0 1rem;text-decoration:none;">Home</a>
+    <a href="pope.html" style="color:#D4AF37;margin:0 1rem;text-decoration:none;">Virtual Pope</a>
+    <a href="https://discord.gg/pxXAqa5GQM" style="color:#D4AF37;margin:0 1rem;text-decoration:none;">Join Discord</a>
+    <a href="catholic.html#contact" style="color:#D4AF37;margin:0 1rem;text-decoration:none;">Contact</a>
+    <a href="apply.html" style="color:#D4AF37;margin:0 1rem;text-decoration:none;">Apply</a>
+  </nav>
+
+  <header>
+    <h1>Apply to Serve</h1>
+    <p class="note">Complete the form below to submit an application to serve as a Priest, Deacon, Bishop, Archbishop, or Cardinal.</p>
+  </header>
+
+  <main class="container">
+    <form id="applyForm">
+      <label for="name">Full name *</label>
+      <input id="name" name="name" required>
+
+      <div class="row">
+        <div class="col">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="col small">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel">
+        </div>
+      </div>
+
+      <!-- Address field removed per request -->
+
+      <label for="role">Applying for *</label>
+      <select id="role" name="role" required>
+        <option value="Priest">Priest</option>
+        <option value="Deacon">Deacon</option>
+        <option value="Bishop">Bishop</option>
+        <option value="Archbishop">Archbishop</option>
+        <option value="Cardinal">Cardinal</option>
+      </select>
+
+      <label for="experience">Relevant experience / formation</label>
+      <textarea id="experience" name="experience" placeholder="Describe your theological training, pastoral experience, or formation."></textarea>
+
+      <label for="statement">Personal statement</label>
+      <textarea id="statement" name="statement" placeholder="Briefly say why you feel called to this role."></textarea>
+
+      <div style="margin-top:0.75rem;">
+        <label><input id="consent" type="checkbox"> I consent to being contacted about my application.</label>
+      </div>
+
+      <p class="note">When you submit, your email client will open with a pre-filled message. If you prefer, send your application directly to <a href="mailto:edmondhaniel@gmail.com">edmondhaniel@gmail.com</a>.</p>
+
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </main>
+
+  <footer>
+    © ST CARLO ACUTIS CATHOLIC CHURCH
+  </footer>
+
+  <script>
+    document.getElementById('applyForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var role = document.getElementById('role').value;
+      var experience = document.getElementById('experience').value.trim();
+      var statement = document.getElementById('statement').value.trim();
+      var consent = document.getElementById('consent').checked ? 'Yes' : 'No';
+
+      if(!name || !email){
+        alert('Please provide your name and email.');
+        return;
+      }
+
+      var subject = encodeURIComponent('Application: ' + role + ' - ' + name);
+      var body = 'Name: ' + name + '\n'
+               + 'Email: ' + email + '\n'
+               + 'Phone: ' + phone + '\n'
+               + 'Applying for: ' + role + '\n\n'
+               + 'Experience:\n' + experience + '\n\n'
+               + 'Personal statement:\n' + statement + '\n\n'
+               + 'Consent to contact: ' + consent;
+
+      var mailto = 'mailto:edmondhaniel@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(body);
+      window.location.href = mailto;
+    });
+  </script>
+
+</body>
+</html>
